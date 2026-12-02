@@ -6,15 +6,15 @@ My personal portfolio site, showcasing the software projects I've built, from a 
 
 ## Tech stack
 
-| Area | Tools |
-| --- | --- |
-| Framework | [Next.js](https://nextjs.org) (App Router), React, TypeScript |
-| Styling | Tailwind CSS |
-| Content | MDX for project case studies |
-| Hosting | AWS S3 + CloudFront, Route 53 for DNS, ACM for HTTPS |
-| Infrastructure | Terraform |
-| CI/CD | GitHub Actions (lint, type check, build, deploy via OIDC) |
-| Code quality | ESLint, Prettier |
+| Area           | Tools                                                         |
+| -------------- | ------------------------------------------------------------- |
+| Framework      | [Next.js](https://nextjs.org) (App Router), React, TypeScript |
+| Styling        | Tailwind CSS                                                  |
+| Content        | MDX for project case studies                                  |
+| Hosting        | AWS S3 + CloudFront, Route 53 for DNS, ACM for HTTPS          |
+| Infrastructure | Terraform                                                     |
+| CI/CD          | GitHub Actions (lint, type check, build, deploy via OIDC)     |
+| Code quality   | ESLint, Prettier                                              |
 
 ## Getting started
 
@@ -36,13 +36,13 @@ Then open [http://localhost:3000](http://localhost:3000).
 
 ## Scripts
 
-| Command | What it does |
-| --- | --- |
-| `npm run dev` | Start the dev server with hot reload |
-| `npm run build` | Create a production build |
-| `npm run start` | Serve the production build locally |
-| `npm run lint` | Run ESLint |
-| `npm run format` | Format all files with Prettier |
+| Command                | What it does                                         |
+| ---------------------- | ---------------------------------------------------- |
+| `npm run dev`          | Start the dev server with hot reload                 |
+| `npm run build`        | Create a production build                            |
+| `npm run start`        | Serve the production build locally                   |
+| `npm run lint`         | Run ESLint                                           |
+| `npm run format`       | Format all files with Prettier                       |
 | `npm run format:check` | Check formatting without changing files (used in CI) |
 
 ## Project structure
@@ -73,5 +73,5 @@ portfolio/
 ## Contact
 
 - GitHub: [Mohamed-Elkiky](https://github.com/Mohamed-Elkiky)
-- LinkedIn:(https://www.linkedin.com/in/mohamed-elkiky-3a57042b6/)
-- Email: Moh.elkiky@gmail.com
+- LinkedIn: [mohamed-elkiky](https://www.linkedin.com/in/mohamed-elkiky-3a57042b6/)
+- Email: [Moh.elkiky@gmail.com](mailto:Moh.elkiky@gmail.com)
