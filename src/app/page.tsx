@@ -7,6 +7,7 @@ const sections = [
 ];
 
 export default function Home() {
+  const broken: number = "not a number";
   return (
     <Container className="py-24">
       <h1 className="font-display text-5xl font-bold">Mohamed Elkiky</h1>
