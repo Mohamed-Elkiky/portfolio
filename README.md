@@ -1,36 +1,77 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mohamed Elkiky | Portfolio
 
-## Getting Started
+My personal portfolio site, showcasing the software projects I've built, from a C++ ray tracer to full-stack Django marketplaces and reinforcement learning research.
 
-First, run the development server:
+**Live site:** coming soon
+
+## Tech stack
+
+| Area | Tools |
+| --- | --- |
+| Framework | [Next.js](https://nextjs.org) (App Router), React, TypeScript |
+| Styling | Tailwind CSS |
+| Content | MDX for project case studies |
+| Hosting | AWS S3 + CloudFront, Route 53 for DNS, ACM for HTTPS |
+| Infrastructure | Terraform |
+| CI/CD | GitHub Actions (lint, type check, build, deploy via OIDC) |
+| Code quality | ESLint, Prettier |
+
+## Getting started
+
+### Prerequisites
+
+- Node.js 20.9 or later (22 LTS recommended)
+- npm
+
+### Run locally
 
 ```bash
+git clone https://github.com/Mohamed-Elkiky/portfolio.git
+cd portfolio
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the dev server with hot reload |
+| `npm run build` | Create a production build |
+| `npm run start` | Serve the production build locally |
+| `npm run lint` | Run ESLint |
+| `npm run format` | Format all files with Prettier |
+| `npm run format:check` | Check formatting without changing files (used in CI) |
 
-## Learn More
+## Project structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+portfolio/
+├── src/
+│   ├── app/            # Routes, layouts and pages (App Router)
+│   ├── components/     # Reusable UI components
+│   ├── data/           # Typed data (projects, skills)
+│   └── lib/            # Helpers (MDX loading, utilities)
+├── content/
+│   └── projects/       # MDX case studies, one per project
+├── infra/              # Terraform for AWS (S3, CloudFront, Route 53, IAM)
+├── public/             # Static assets (images, CV)
+└── .github/workflows/  # CI and deploy pipelines
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Roadmap
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- [x] Project setup (Next.js, TypeScript, Tailwind, ESLint, Prettier)
+- [ ] Core pages: hero, projects, about, contact
+- [ ] MDX case studies for each project
+- [ ] AWS infrastructure with Terraform
+- [ ] Automated deploys with GitHub Actions
+- [ ] Interactive Three.js hero
 
-## Deploy on Vercel
+## Contact
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- GitHub: [Mohamed-Elkiky](https://github.com/Mohamed-Elkiky)
+- LinkedIn:(https://www.linkedin.com/in/mohamed-elkiky-3a57042b6/)
+- Email: Moh.elkiky@gmail.com
