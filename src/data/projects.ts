@@ -73,8 +73,8 @@ export const projects: Project[] = [
   {
     slug: "cashier-system",
     name: "Cashier system",
-    status: "Complete",
-    context: "Team",
+    status: "In progress",
+    context: "Solo",
     description:
       "A supermarket point-of-sale desktop app with a Django backend and an Electron and React front end.",
     tech: ["Python", "Django", "React", "Electron"],
