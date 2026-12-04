@@ -1,5 +1,7 @@
 # Mohamed Elkiky | Portfolio
 
+[![CI](https://github.com/Mohamed-Elkiky/portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/Mohamed-Elkiky/portfolio/actions/workflows/ci.yml)
+
 My personal portfolio site, showcasing the software projects I've built, from a C++ ray tracer to full-stack Django marketplaces and reinforcement learning research.
 
 **Live site:** coming soon
@@ -42,6 +44,7 @@ Then open [http://localhost:3000](http://localhost:3000).
 | `npm run build`        | Create a production build                            |
 | `npm run start`        | Serve the production build locally                   |
 | `npm run lint`         | Run ESLint                                           |
+| `npm run typecheck`    | Run the TypeScript compiler without emitting files   |
 | `npm run format`       | Format all files with Prettier                       |
 | `npm run format:check` | Check formatting without changing files (used in CI) |
 
