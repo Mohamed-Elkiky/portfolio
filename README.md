@@ -1,6 +1,6 @@
 # Mohamed Elkiky | Portfolio
 
-[![CI](https://github.com/Mohamed-Elkiky/portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/Mohamed-Elkiky/portfolio/actions/workflows/ci.yml)
+[![CI](https://github.com/Mohamed-Elkiky/portfolio/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Mohamed-Elkiky/portfolio/actions/workflows/ci.yml)
 
 My personal portfolio site, showcasing the software projects I've built, from a C++ ray tracer to full-stack Django marketplaces and reinforcement learning research.
 
