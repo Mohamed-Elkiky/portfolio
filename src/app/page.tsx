@@ -1,12 +1,11 @@
 import About from "@/components/About";
+import Contact from "@/components/Contact";
 import Container from "@/components/Container";
 import Hero from "@/components/Hero";
 import ProjectGrid from "@/components/ProjectGrid";
 import { projects } from "@/data/projects";
 
 const featuredProjects = projects.filter((project) => project.featured);
-
-const sections = [{ id: "contact", title: "Contact" }];
 
 export default function Home() {
   return (
@@ -23,11 +22,7 @@ export default function Home() {
           </div>
         </section>
         <About />
-        {sections.map((section) => (
-          <section key={section.id} id={section.id} className="min-h-[80vh] pt-24">
-            <h2 className="font-display text-3xl font-bold">{section.title}</h2>
-          </section>
-        ))}
+        <Contact />
       </Container>
     </>
   );
