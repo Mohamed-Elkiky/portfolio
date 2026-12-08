@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Container from "@/components/Container";
+import MobileMenu from "@/components/MobileMenu";
 import { site } from "@/data/site";
 
 export default function Nav() {
@@ -9,7 +10,8 @@ export default function Nav() {
         <Link href="/" className="font-display text-lg font-bold text-ink">
           {site.name}
         </Link>
-        <nav aria-label="Main">
+        <MobileMenu />
+        <nav aria-label="Main" className="hidden md:block">
           <ul className="flex items-center gap-6">
             {site.nav.map((item) => (
               <li key={item.href}>
