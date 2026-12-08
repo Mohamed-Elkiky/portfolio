@@ -6,13 +6,13 @@ export type TimelineItem = {
 };
 
 export const bio =
-  "I'm a Computing graduate from UWE Bristol, now based in Birmingham. I like building things end to end: Django backends, React front ends and the machine learning models behind them. My dissertation trained reinforcement learning agents to trade crypto, and on the side I wrote a ray tracer in C++ to learn graphics from first principles. I'm looking for a graduate software engineering role where I can ship real products and keep learning.";
+  "I'm a Computer Science graduate from UWE Bristol (2:1), based in Birmingham. I build software end to end, from Django and PostgreSQL backends to React front ends and the machine learning models that power them. My dissertation compared Q-Learning, DQN and PPO agents for cryptocurrency trading, and independently I built a C++ ray tracer to understand rendering from first principles. I'm seeking a graduate software engineering role where I can deliver production-quality work and continue developing as an engineer.";
 
 export const education: TimelineItem[] = [
   {
-    title: "BSc Computing",
+    title: "BSc (Hons) Computer Science, 2:1",
     organisation: "UWE Bristol",
-    period: "2026",
+    period: "2022 to 2026",
     description: "Dissertation on reinforcement learning agents for crypto trading.",
   },
 ];
