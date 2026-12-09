@@ -3,9 +3,9 @@ import Contact from "@/components/Contact";
 import Container from "@/components/Container";
 import Hero from "@/components/Hero";
 import ProjectGrid from "@/components/ProjectGrid";
-import { projects } from "@/data/projects";
+import { getAllProjects } from "@/lib/projects";
 
-const featuredProjects = projects.filter((project) => project.featured);
+const featuredProjects = getAllProjects().filter((project) => project.featured);
 
 export default function Home() {
   return (
