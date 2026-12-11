@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import Container from "@/components/Container";
 import Mdx from "@/components/Mdx";
-import { getProjectBySlug, getProjectSlugs } from "@/lib/projects";
+import { site } from "@/data/site";
+import { getAllProjects, getProjectBySlug, getProjectSlugs } from "@/lib/projects";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -16,12 +18,25 @@ export function generateStaticParams() {
   return getProjectSlugs().map((slug) => ({ slug }));
 }
 
+// Backup to dynamicParams: a slug with no MDX file renders the 404 page instead of crashing
+function loadProject(slug: string) {
+  if (!getProjectSlugs().includes(slug)) notFound();
+  return getProjectBySlug(slug);
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
+  const project = loadProject(slug);
   return {
-    title: `${project.title} | Mohamed Elkiky`,
+    // The layout title template adds my name
+    title: project.title,
     description: project.summary,
+    openGraph: {
+      type: "article",
+      title: `${project.title} | ${site.name}`,
+      description: project.summary,
+      images: [{ url: project.cover, width: 1600, height: 900, alt: project.coverAlt }],
+    },
   };
 }
 
@@ -30,11 +45,17 @@ const linkClass =
 
 export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
+  const project = loadProject(slug);
   const date = new Date(project.date).toLocaleDateString("en-GB", {
     month: "long",
     year: "numeric",
   });
+
+  // Projects are sorted newest first, so "previous" is the newer one
+  const projects = getAllProjects();
+  const index = projects.findIndex((item) => item.slug === slug);
+  const previous = projects[index - 1];
+  const next = projects[index + 1];
 
   return (
     <Container className="max-w-3xl py-16">
@@ -100,6 +121,27 @@ export default async function ProjectPage({ params }: Props) {
       <div className="mt-12">
         <Mdx source={project.content} />
       </div>
+
+      {(previous || next) && (
+        <nav
+          aria-label="More projects"
+          className="mt-16 flex flex-col gap-4 border-t border-line pt-8 sm:flex-row sm:justify-between"
+        >
+          {previous ? (
+            <Link href={`/projects/${previous.slug}/`} className={linkClass}>
+              <span className="sr-only">Previous project: </span>&larr; {previous.title}
+            </Link>
+          ) : (
+            <span />
+          )}
+          {next && (
+            <Link href={`/projects/${next.slug}/`} className={`${linkClass} sm:text-right`}>
+              <span className="sr-only">Next project: </span>
+              {next.title} &rarr;
+            </Link>
+          )}
+        </nav>
+      )}
     </Container>
   );
 }

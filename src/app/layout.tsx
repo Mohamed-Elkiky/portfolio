@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import Footer from "@/components/Footer";
 import Nav from "@/components/Nav";
+import { site } from "@/data/site";
 import "./globals.css";
 
 const inter = Inter({
@@ -17,7 +18,11 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "Mohamed Elkiky | Software Engineer",
+  metadataBase: new URL(site.url),
+  title: {
+    default: "Mohamed Elkiky | Software Engineer",
+    template: "%s | Mohamed Elkiky",
+  },
   description: "Portfolio of Mohamed Elkiky, software engineer based in Birmingham.",
 };
 
