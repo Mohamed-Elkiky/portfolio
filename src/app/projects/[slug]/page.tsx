@@ -46,7 +46,9 @@ export default async function ProjectPage({ params }: Props) {
         <div className="flex flex-wrap items-center gap-2 text-xs font-medium">
           <span
             className={`rounded-full px-2.5 py-1 ${
-              project.status === "In progress" ? "bg-accent/10 text-accent" : "bg-surface text-muted"
+              project.status === "In progress"
+                ? "bg-accent/10 text-accent"
+                : "bg-surface text-muted"
             }`}
           >
             {project.status}
@@ -73,7 +75,12 @@ export default async function ProjectPage({ params }: Props) {
             Code
           </a>
           {project.liveUrl && (
-            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={linkClass}
+            >
               Live site
             </a>
           )}
