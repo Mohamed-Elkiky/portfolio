@@ -10,6 +10,66 @@ cover: /projects/produce-grading/cover.png
 coverAlt: Placeholder cover for Produce grading
 ---
 
+---
+
+title: Produce grading
+summary: A team computer vision project that spots healthy or rotten produce, grades it A to C and shows what the model looked at.
+date: 2026-03-01
+status: Complete
+context: Team
+tech: [Python, PyTorch, Flask, Grad-CAM]
+repoUrl: https://github.com/Mohamed-Elkiky/UFCFUR-15-3---Advanced-artificial-intelligence
+cover: /projects/produce-grading/cover.png
+coverAlt: Placeholder cover for Produce grading
+
+---
+
 ## Overview
 
-Case study coming soon.
+This project looks at a photo of fruit or vegetables, decides whether it is healthy or rotten, and gives it a grade from A to C. It also shows which parts of the photo influenced the decision. Four of us built it for a university module.
+
+## Problem
+
+Checking produce by eye is slow, and two people can disagree. An automatic grade is only useful if a producer can see why their stock was marked down.
+
+## My role
+
+Team project, four people. I worked on exploring the dataset, the training pipeline and the grading rules. I also added the heatmaps to our BRFN marketplace, on the producer's quality check page and an admin dashboard.
+
+My teammates worked on the other parts, which also included a model that predicts repeat orders.
+
+## Tech decisions
+
+- **Pretrained models:** we compared a small network trained from scratch with ResNet-50 and EfficientNet-B0. Pretrained models already recognise general shapes and textures, but they are larger.
+- **Rules for the grade:** the model names the produce and its condition, then plain rules set the grade. Thresholds live in a config file, so they can change without retraining.
+- **Flask:** a small API keeps the model separate from the marketplace.
+
+## Architecture
+
+1. A photo is resized to 224x224.
+2. The model picks one of 28 classes: 14 types of produce, each healthy or rotten.
+3. Its answer and confidence become colour, size and ripeness scores.
+4. Grade A needs at least 75 for colour, 80 for size and 70 for ripeness.
+5. Grad-CAM draws a heatmap over the photo.
+
+## Hardest challenge
+
+The dataset has about 29,000 images labelled healthy or rotten. It has no labels for colour, size or ripeness, but the grade needed all three.
+
+We estimated them from the model's prediction and confidence. That made the grading easy to explain and adjust. It also means the scores are rules of thumb, not measurements, and I would say so to anyone using them.
+
+## Outcome
+
+- A working path from photo to grade, with a suggested action for the stock
+- Grade boundaries checked at the edges: a colour score of 75 can earn an A, while 74 drops to a B
+- Heatmaps available inside the marketplace
+
+## What I learned
+
+A model's confidence is not the same as quality. A clear photo of an average apple can still score highly.
+
+Next time I would collect expert labels for ripeness and colour, and test on photos taken in real shops and farms.
+
+## Links
+
+[Source code on GitHub](https://github.com/Mohamed-Elkiky/UFCFUR-15-3---Advanced-artificial-intelligence)

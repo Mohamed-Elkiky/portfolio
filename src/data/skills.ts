@@ -14,7 +14,7 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     area: "Frontend",
-    skills: ["React", "Next.js", "Tailwind CSS", "Electron"],
+    skills: ["React", "Next.js", "Tailwind CSS"],
   },
   {
     area: "AI/ML",

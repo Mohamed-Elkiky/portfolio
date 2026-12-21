@@ -10,6 +10,71 @@ cover: /projects/brfn-marketplace/cover.png
 coverAlt: Placeholder cover for the BRFN marketplace
 ---
 
+---
+
+title: BRFN marketplace
+summary: A team-built food marketplace where one basket can hold several producers, with weekly settlements and food miles.
+date: 2026-04-01
+status: Complete
+context: Team
+tech: [Python, Django, PostgreSQL, Docker, Nginx]
+repoUrl: https://github.com/Mohamed-Elkiky/UFCFTR-30-3---Distributed-and-enterprise-software-development
+cover: /projects/brfn-marketplace/cover.png
+coverAlt: Placeholder cover for the BRFN marketplace
+
+---
+
 ## Overview
 
-Case study coming soon.
+The Bristol Regional Food Network marketplace lets people buy from several local food producers in one order. Four of us built it for a university module.
+
+## Problem
+
+Small producers rarely have the time to run their own online shop, and buyers do not want a separate checkout for each farm. One marketplace solves both, but it has to split every order and pay each producer correctly.
+
+## My role
+
+Team project, four people. My work covered the cart, food miles, settlements and promotions. I also added an organic filter and a page that explains the AI quality checks.
+
+My three teammates built the rest of the platform. The feature list below is the team's work, not mine alone.
+
+## Tech decisions
+
+- **Django:** accounts, admin and database tools come built in, which suited a short project with many features.
+- **Prices in pence:** money is stored as whole numbers, which avoids rounding errors.
+- **postcodes.io:** it is free and needs no API key. The trade-off is relying on an outside service.
+- **Straight-line distance:** I used the Haversine formula instead of road routes. It is simple and fast, but it understates the real journey.
+
+## Architecture
+
+Three Docker containers run PostgreSQL, Django and Nginx. The code is split into 10 Django apps.
+
+At checkout, one customer order becomes a separate order for each producer. Payments go through a mock gateway, so no real money moves. Producers receive 95% and the network keeps 5%.
+
+For food miles, saving a profile turns its postcode into coordinates. The distance then appears on product and cart pages.
+
+## Hardest challenge
+
+Delivered orders were not showing up in settlements. I checked the page first and it was fine. Then I queried the database and found zero settlement records, so nothing was being created.
+
+Settlements only ran when someone used the weekly command. I added a trigger for when a producer marks an order as delivered.
+
+It still looked broken, because Docker was running an old image. Rebuilding the image picked up the change. Orders delivered earlier needed the command run once.
+
+## Outcome
+
+- 25 test cases defined, from registration to financial reports
+- 185 automated tests passing in our May 2026 check
+- Team features include stock alerts, allergen warnings, recurring orders and reviews
+
+It was a university project with demo accounts, not a live shop.
+
+## What I learned
+
+Check the data before the page. One database query told me more than refreshing the screen.
+
+Next time I would add a test covering delivery through to payout from the start.
+
+## Links
+
+[Source code on GitHub](https://github.com/Mohamed-Elkiky/UFCFTR-30-3---Distributed-and-enterprise-software-development)

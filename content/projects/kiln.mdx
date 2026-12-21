@@ -10,9 +10,69 @@ cover: /projects/kiln/cover.png
 coverAlt: Placeholder cover for Kiln
 ---
 
+---
+
+title: Kiln
+summary: A path tracer written from scratch in C++ that renders a 250,000-triangle dragon in 0.11 seconds.
+date: 2026-10-01
+status: Complete
+context: Solo
+tech: [C++17, CMake, SDL2, Intel OIDN]
+repoUrl: https://github.com/Mohamed-Elkiky/Kiln
+cover: /projects/kiln/cover.png
+coverAlt: Placeholder cover for Kiln
+
+---
+
 ## Overview
 
-Placeholder content to test MDX rendering. Replaced with the real case study in POR-19.
+Kiln turns a text description of a 3D scene into a realistic image by simulating how light bounces around it. It runs entirely on the CPU, with no game engine or graphics API.
+
+## Problem
+
+Path tracing is simple to describe and slow to run. Every pixel needs many rays, and each ray could hit any triangle in the scene. Checking them all would take an estimated 9 hours 18 minutes for my dragon benchmark. I wanted to build the maths from first principles, then make it fast.
+
+## My role
+
+Solo project. I used small libraries for jobs like reading JSON and OBJ files, writing PNGs and denoising. The renderer itself is mine.
+
+## Tech decisions
+
+- **C++17 on the CPU:** I get direct control over memory layout and threads. The trade-off is giving up the raw speed of a GPU.
+- **JSON scenes:** I can change a scene without recompiling.
+- **Optional extras:** SDL2 powers the live preview and Intel Open Image Denoise cleans up noise. Kiln still builds without either.
+
+## Architecture
+
+1. A JSON scene is loaded and its objects are sorted into a bounding volume hierarchy (BVH), a tree that lets rays skip most of the scene.
+2. The image is split into 32x32 tiles, which worker threads claim from one atomic counter.
+3. Each ray finds its closest hit, and the material decides whether it scatters, reflects, refracts or emits light.
+4. Matte surfaces also sample a light directly, which cuts error 3.2x on the Cornell box at 16 samples per pixel.
+5. Samples are averaged, gamma-corrected and saved as a PNG.
+
+## Hardest challenge
+
+Making it faster without changing the image. My first BVH was a tree of pointers. I replaced it with a flat array of 64-byte nodes, one per cache line, and stored triangles by value to avoid virtual calls. That ran 1.12x to 1.42x faster with byte-identical output.
+
+Threads were the other risk, because random noise could depend on which thread drew a pixel. I seed the random generator from the tile index instead, so 1 thread and 24 threads produce the same file.
+
+## Outcome
+
+Measured on a Ryzen 9 7900X. Brute-force times are estimates scaled up from smaller renders.
+
+- **Stanford bunny, 69k triangles:** about 59 minutes down to 0.09 seconds
+- **Dragon, 250k triangles:** about 9 hours 18 minutes down to 0.11 seconds
+- **Tests:** 48, running in CI on Linux, macOS and Windows
+
+## What I learned
+
+Clever structures are not free. On the 8-object Cornell box, brute force beat the BVH on one thread, 10.5 seconds to 12.0. Measuring mattered more than assuming.
+
+Next time I would plan for image textures and mesh instancing earlier. Both are still on the ideas list, along with GPU rendering.
+
+## Links
+
+[Source code on GitHub](https://github.com/Mohamed-Elkiky/Kiln)
 
 ### What it covers
 

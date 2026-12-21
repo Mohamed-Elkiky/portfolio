@@ -10,6 +10,72 @@ cover: /projects/rl-trading-bot/cover.png
 coverAlt: Placeholder cover for the RL trading bot
 ---
 
+---
+
+title: RL trading bot
+summary: My dissertation, testing whether Q-Learning, DQN and PPO agents can beat simple rules when trading Bitcoin.
+date: 2026-05-01
+status: Complete
+context: Solo
+tech: [Python, PyTorch, Stable-Baselines3, Gymnasium, Pandas, Streamlit]
+repoUrl: https://github.com/Mohamed-Elkiky
+cover: /projects/rl-trading-bot/cover.png
+coverAlt: Placeholder cover for the RL trading bot
+
+---
+
 ## Overview
 
-Case study coming soon.
+My dissertation asked whether a program could learn to trade Bitcoin by trial and error, and whether it would beat simple rules. I trained three reinforcement learning agents and tested them on price data they had never seen.
+
+## Problem
+
+Trading results are easy to exaggerate. Ignore fees, or let test data leak into training, and almost any strategy looks good. I wanted a fair comparison, with costs included and simple baselines to beat.
+
+## My role
+
+Solo project. I built the trading environment, data pipeline, evaluation and dashboard. I wrote Q-Learning and DQN myself and used Stable-Baselines3 for PPO.
+
+## Tech decisions
+
+- **Three agents:** Q-Learning uses a lookup table, DQN swaps the table for a neural network, and PPO learns a policy directly. Together they show what the extra complexity buys.
+- **Library PPO:** it has many parts that are easy to get subtly wrong. A tested version made the comparison fairer.
+- **Gymnasium:** a standard interface let every agent use the same environment.
+
+## Architecture
+
+1. BTC-USD prices from February 2020 to December 2025 become 14 technical indicators.
+2. Data is split by time: 70% training, 15% validation, 15% test.
+3. The agent sees the last 50 steps and chooses hold, buy or sell.
+4. Each trade pays a 0.1% fee and 0.05% slippage.
+5. A Streamlit dashboard compares returns, drawdown and trades.
+
+## Hardest challenge
+
+The reward decides what the agent learns. I used the change in portfolio value, minus trading costs and a penalty for falling below the previous peak.
+
+The penalty was the hard part. Too small, and the agent ignored risk. Too large, and it barely traded. I tested different weights until it did neither.
+
+## Outcome
+
+Returns on the unseen test data:
+
+- **DQN:** +5.72%, Sharpe ratio 0.336
+- **Moving average crossover (rules):** +4.56%, Sharpe ratio 0.277
+- **PPO:** +2.88%, Sharpe ratio 0.243
+- **Q-Learning:** -2.65%, Sharpe ratio -0.134
+- **Buy and hold:** -9.66%
+
+DQN came first, but only 1.16 percentage points ahead of a simple moving average rule. The other two agents lost to that rule.
+
+These numbers come from one training run per agent, on one asset and one test period. That is not enough to prove DQN is better, and it is not evidence that the bot would make money live.
+
+## What I learned
+
+A strong baseline matters more than a clever model. Without the moving average rule, DQN would have looked far more impressive than it was.
+
+Next time I would train each agent on at least five random seeds, report the spread, and test across several market periods.
+
+## Links
+
+[My GitHub profile](https://github.com/Mohamed-Elkiky)

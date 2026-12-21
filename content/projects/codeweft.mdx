@@ -10,6 +10,70 @@ cover: /projects/codeweft/cover.png
 coverAlt: Placeholder cover for Codeweft
 ---
 
+---
+
+title: Codeweft
+summary: Type Python in the browser and watch it become a live graph of classes, functions and calls.
+date: 2026-09-01
+status: In progress
+context: Team
+tech: [Python, FastAPI, TypeScript, React, React Flow]
+repoUrl: https://github.com/Mohamed-Elkiky/Codeweft
+cover: /projects/codeweft/cover.png
+coverAlt: Placeholder cover for Codeweft
+
+---
+
 ## Overview
 
-Case study coming soon.
+Codeweft turns Python code into a graph while you type. Classes, functions and methods become nodes, and the calls between them become edges. It is a two-person project and still in progress.
+
+## Problem
+
+Reading unfamiliar backend code means jumping between definitions and holding the structure in your head. Codeweft draws that structure next to the code, so you can see what calls what.
+
+## My role
+
+I built this with Ahmed Elsaman. We split tickets each sprint and review each other's pull requests.
+
+- **I built:** the graph schema, the FastAPI skeleton, the WebSocket endpoint and the graph diffing that keeps nodes in place between updates.
+- **Ahmed built:** call detection, the REST analyse endpoint, the code editor and the browser side of live updates.
+
+## Tech decisions
+
+- **Python's own `ast` module:** it reads the code without running it, so analysing a file is safe. The trade-off is that it cannot know types.
+- **WebSocket over repeated requests:** one open connection suits an editor that sends changes constantly. It also means handling reconnects and message order.
+- **A shared schema first:** we agreed the graph format before building, so the front end and back end could move separately.
+
+## Architecture
+
+1. The editor waits 300 ms after you stop typing, then sends the code with a sequence number.
+2. The first parser pass finds modules, classes, functions and methods.
+3. The second pass adds call edges.
+4. The server returns the graph and React Flow draws it.
+
+## Hardest challenge
+
+Fast typing creates a queue of old code. If the server parsed every message, the graph would lag behind and could show an out-of-date version.
+
+I made the server parse only the newest message. If newer code arrives during a parse, the old result is dropped. Every reply carries its sequence number, so replies can skip numbers but never go backwards.
+
+## Outcome
+
+- Two sprints finished and a third under way
+- 57 backend tests and 26 front end tests passing at the last check in December 2026
+- Linting, type checks and tests on every pull request
+
+It has clear limits today. It handles one file at a time, skips calls like `obj.method()` where the type is unknown, and does not follow inherited methods.
+
+Next is running code in a sandbox and animating the calls. After that, a VS Code extension.
+
+## What I learned
+
+Real-time features are mostly about what to throw away. Dropping stale work was simpler than trying to process everything quickly.
+
+Next time I would write the awkward parser cases as tests before building the interface, because they decide what the graph can honestly show.
+
+## Links
+
+[Source code on GitHub](https://github.com/Mohamed-Elkiky/Codeweft)
